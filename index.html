@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Guilda — Regras</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-lt:#F0D070;--gold-dim:#6e5820;
+  --dark:#080710;
+  --red:#CC2222;
+  --parch:#EEE5CC;--parch-dk:#a89878;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  font-family:'Crimson Text',Georgia,serif;
+  color:var(--parch);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+#cvs{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;text-align:center;
+  padding:80px 20px 60px;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,
+    rgba(201,168,76,.16) 0%,rgba(204,34,34,.1) 45%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:50%;
+  transform:translateX(-50%);width:340px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.hero-crown{
+  font-size:52px;display:block;margin-bottom:16px;
+  animation:float 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 22px rgba(201,168,76,.55));
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(26px,7vw,56px);letter-spacing:.07em;
+  color:var(--gold-lt);
+  text-shadow:0 0 40px rgba(201,168,76,.45),0 2px 6px rgba(0,0,0,.9);
+  line-height:1.05;
+}
+
+/* MAIN */
+main{
+  max-width:820px;margin:0 auto;
+  padding:60px 18px 100px;
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:60px;
+}
+
+/* SEC HEADER */
+.sh{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.sh-icon{font-size:24px;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(201,168,76,.45))}
+.sh-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(16px,3.5vw,22px);
+  font-weight:700;color:var(--gold-lt);letter-spacing:.06em;
+}
+.sh-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* RULE ITEMS */
+.rlist{display:flex;flex-direction:column;gap:11px}
+.ri{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 16px;
+  background:rgba(255,255,255,.024);
+  border:1px solid rgba(201,168,76,.09);
+  border-left:3px solid var(--gold-dim);
+  border-radius:2px;
+  opacity:0;transform:translateX(-24px);
+  transition:background .2s,border-color .2s;
+}
+.ri.show{animation:slidein .45s ease forwards}
+@keyframes slidein{to{opacity:1;transform:none}}
+.ri:hover{background:rgba(201,168,76,.05);border-left-color:var(--gold)}
+.rnum{
+  font-family:'Cinzel',serif;font-size:11px;font-weight:700;
+  color:var(--gold);opacity:.6;min-width:22px;padding-top:3px;flex-shrink:0;
+}
+.rtxt{font-size:15.5px;line-height:1.65;color:var(--parch)}
+.rtxt strong{color:var(--gold-lt);font-weight:600}
+
+/* AVISO */
+.aviso{
+  margin-top:16px;padding:13px 17px;
+  background:rgba(139,26,26,.13);
+  border:1px solid rgba(204,34,34,.33);
+  border-left:3px solid var(--red);
+  border-radius:2px;
+  font-size:14.5px;font-style:italic;color:#e8b4b4;
+}
+
+/* METAS */
+.metas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.meta-card{
+  padding:22px 16px;background:rgba(255,255,255,.025);
+  border:1px solid rgba(201,168,76,.1);border-top:2px solid var(--gold-dim);
+  border-radius:3px;text-align:center;
+  opacity:0;transform:translateY(18px);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.meta-card.show{animation:fadeup .5s ease forwards}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.meta-card:hover{background:rgba(201,168,76,.06);border-top-color:var(--gold);transform:translateY(-3px)}
+.meta-icon{font-size:28px;margin-bottom:10px}
+.meta-num{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(24px,5vw,38px);color:var(--gold-lt);
+  text-shadow:0 0 14px rgba(201,168,76,.35);line-height:1.1;margin-bottom:6px;
+}
+.meta-lbl{font-size:13px;color:var(--parch-dk);line-height:1.5}
+
+/* GOOD KING */
+.king-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(20,10,50,.6),rgba(80,50,10,.3));
+  border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:32px 24px;text-align:center;
+}
+.king-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(201,168,76,.12),transparent 70%);
+  pointer-events:none;
+}
+.king-crown-big{
+  font-size:48px;display:block;margin-bottom:12px;
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 16px rgba(201,168,76,.6));
+}
+.king-name{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(20px,5vw,34px);color:var(--gold-lt);letter-spacing:.1em;
+  text-shadow:0 0 30px rgba(201,168,76,.5);margin-bottom:20px;
+}
+.king-msg{font-size:16px;line-height:1.8;color:var(--parch);max-width:580px;margin:0 auto 20px}
+.king-msg em{color:var(--gold-lt);font-style:normal;font-weight:600}
+.king-badge{
+  display:inline-block;font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(201,168,76,.35);padding:6px 20px;border-radius:2px;
+  animation:pulse-glow 2.5s ease-in-out infinite;
+}
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0)}
+  50%{box-shadow:0 0 14px 4px rgba(201,168,76,.3)}
+}
+
+/* DIVIDER */
+.div{display:flex;align-items:center;gap:10px;color:rgba(201,168,76,.22)}
+.div::before,.div::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.1)}
+
+footer{
+  text-align:center;padding:26px 20px;
+  border-top:1px solid rgba(201,168,76,.08);
+  font-family:'Cinzel',serif;font-size:11.5px;
+  letter-spacing:.12em;color:rgba(238,229,204,.22);
+  position:relative;z-index:1;
+}
+@media(max-width:460px){
+  .king-card{padding:24px 16px}
+  .metas{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cvs"></canvas>
+
+<header class="hero">
+  <span class="hero-crown">👑</span>
+  <h1>REGRAS DA GUILDA</h1>
+</header>
+
+<main>
+
+  <!-- REGRAS GUILDA -->
+  <section>
+    <div class="sh">
+      <span class="sh-icon">⚔️</span>
+      <h2 class="sh-title">Regras da Guilda</h2>
+      <div class="sh-line"></div>
+    </div>
+    <div class="rlist">
+      <div class="ri"><span class="rnum">1</span><p class="rtxt">É obrigatório fazer no mínimo <strong>300 pontos por dia.</strong></p></div>
+      <div class="ri"><span class="rnum">2</span><p class="rtxt">Membros inativos por <strong>0/3 dias sem aviso</strong> podem ser removidos.</p></div>
+      <div class="ri"><span class="rnum">3</span><p class="rtxt">Participar da <strong>Guerra de Guildas é obrigatório</strong> quando estiver disponível.</p></div>
+      <div class="ri"><span class="rnum">4</span><p class="rtxt">É obrigatório <strong>jogar com membros da guilda</strong> sempre que possível.</p></div>
+      <div class="ri"><span class="rnum">5</span><p class="rtxt"><strong>Eventos semanais</strong> contam para avaliação dos membros.</p></div>
+      <div class="ri"><span class="rnum">6</span><p class="rtxt"><strong>Respeite líderes, co-líderes e recrutadores.</strong></p></div>
+      <div class="ri"><span class="rnum">7</span><p class="rtxt">Não atrapalhe o desempenho da equipe propositalmente.</p></div>
+      <div class="ri"><span class="rnum">8</span><p class="rtxt">Se puder, troque seu nome para <strong>GD_SEU NOME</strong> no jogo.</p></div>
+      <div class="ri"><span class="rnum">9</span><p class="rtxt">É obrigatório <strong>cumprir as metas semanais</strong> da guilda.</p></div>
+      <div class="ri"><span class="rnum">10</span><p class="rtxt">Quem ficar abaixo das metas poderá <strong>receber advertência.</strong></p></div>
+      <div class="ri"><span class="rnum">11</span><p class="rtxt"><strong>Avise a liderança</strong> caso precise se ausentar.</p></div>
+      <div class="ri"><span class="rnum">12</span><p class="rtxt">Proibido uso de <strong>hacks, cheats ou programas ilegais.</strong></p></div>
+      <div class="ri"><span class="rnum">13</span><p class="rtxt"><strong>Ajude novos membros</strong> quando possível.</p></div>
+      <div class="ri"><span class="rnum">14</span><p class="rtxt">Participe dos <strong>treinos e desafios</strong> da guilda.</p></div>
+    </div>
+    <div class="aviso">⚠️ O descumprimento das regras pode resultar em advertência, rebaixamento ou expulsão definitiva.</div>
+  </section>
+
+  <div class="div">✦</div>
+
+  <!-- REGRAS WHATSAPP -->
+  <section>
+    <div class="sh">
+      <span class="sh-icon">📲</span>
+      <h2 class="sh-title">Regras do WhatsApp</h2>
+      <div class="sh-line"></div>
+    </div>
+    <div class="rlist">
+      <div class="ri"><span class="rnum">1</span><p class="rtxt">Apenas <strong>assuntos da guilda</strong> no grupo principal. Papo fora do contexto vai pro grupo bate-papo.</p></div>
+      <div class="ri"><span class="rnum">2</span><p class="rtxt"><strong>Sem spam</strong> — figurinhas em excesso, correntes, propagandas ou conteúdo aleatório.</p></div>
+      <div class="ri"><span class="rnum">3</span><p class="rtxt"><strong>Sem áudios longos</strong> sem necessidade. Prefira texto para recados rápidos.</p></div>
+      <div class="ri"><span class="rnum">4</span><p class="rtxt"><strong>Respeite o horário.</strong> Evite mensagens irrelevantes de madrugada.</p></div>
+      <div class="ri"><span class="rnum">5</span><p class="rtxt">Avisos dos <strong>administradores devem ser confirmados</strong> com ✅ quando solicitado.</p></div>
+      <div class="ri"><span class="rnum">6</span><p class="rtxt"><strong>Proibido conteúdo ofensivo</strong> — política, religião ou qualquer tipo de preconceito.</p></div>
+      <div class="ri"><span class="rnum">7</span><p class="rtxt">Sem <strong>brigas, fofoca ou drama</strong> no grupo. Conflitos resolvem-se no privado.</p></div>
+      <div class="ri"><span class="rnum">8</span><p class="rtxt">Uso do <strong>@todos</strong> é exclusivo da liderança. Demais membros não devem mencionar o grupo todo.</p></div>
+    </div>
+    <div class="aviso">⚠️ Membros que desrespeitarem o grupo serão silenciados, removidos ou banidos sem aviso prévio.</div>
+  </section>
+
+  <div class="div">✦</div>
+
+  <!-- METAS -->
+  <section>
+    <div class="sh">
+      <span class="sh-icon">🎯</span>
+      <h2 class="sh-title">Metas da Guilda</h2>
+      <div class="sh-line"></div>
+    </div>
+    <div class="metas">
+      <div class="meta-card">
+        <div class="meta-icon">⭐</div>
+        <div class="meta-num" data-count="300">0</div>
+        <div class="meta-lbl">Pontos diários<br><small>Mínimo por membro</small></div>
+      </div>
+    <div class="aviso" style="margin-top:18px">🛑 <strong>ENTROU PARA JOGAR.</strong> Quem não bater a meta leva advertência. Sem choro, sem mimimi.</div>
+  </section>
+
+  <div class="div">✦</div>
+
+  <!-- GOOD KING -->
+  <section>
+    <div class="sh">
+      <span class="sh-icon">👑</span>
+      <h2 class="sh-title">Good King — Palavra do Líder</h2>
+      <div class="sh-line"></div>
+    </div>
+    <div class="king-card">
+      <span class="king-crown-big">👑</span>
+      <div class="king-name">Good Ꮶɪɴɢ</div>
+      <p class="king-msg">
+        Essa guilda foi construída com <em>dedicação, suor e muito jogo.</em>
+        Cada membro aqui foi escolhido porque acreditamos no seu potencial.<br><br>
+        Não vim cobrar à toa — vim porque <em>sei que vocês são capazes de mais.</em>
+        A nossa coroa não vai ser dada. Ela vai ser <em>conquistada.</em><br><br>
+        <em>👑 Global é o destino. Vocês são o caminho. 🔥</em>
+      </p>
+      <span class="king-badge">⚔ Líder da Guilda ⚔</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>👑 &nbsp; GUILDA &nbsp;·&nbsp; Global é o Destino &nbsp;·&nbsp; Juntos Somos Invencíveis &nbsp; 🔥</footer>
+
+<script>
+/* PARTICLES */
+(()=>{
+  const c=document.getElementById('cvs'),x=c.getContext('2d');
+  let W,H,P=[];
+  const resize=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+  resize();addEventListener('resize',resize);
+  const r=(a,b)=>Math.random()*(b-a)+a;
+  const mk=()=>({x:r(0,W),y:r(H,H+10),rad:r(.8,2.2),spd:r(.3,.9),alpha:r(.4,.9),col:Math.random()>.45?'rgba(201,168,76':`rgba(${~~r(220,255)},${~~r(60,130)},20`});
+  for(let i=0;i<70;i++){const p=mk();p.y=r(0,H);P.push(p)}
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    P.forEach((p,i)=>{
+      p.y-=p.spd;p.x+=Math.sin(Date.now()/900+i)*.25;p.alpha-=.0018;
+      if(p.y<-8||p.alpha<=0){P[i]=mk();return}
+      x.beginPath();x.arc(p.x,p.y,p.rad,0,Math.PI*2);
+      x.fillStyle=p.col+','+p.alpha+')';x.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* SCROLL REVEAL */
+(()=>{
+  const all=document.querySelectorAll('.ri,.meta-card');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const sib=[...e.target.parentElement.children];
+      const idx=sib.indexOf(e.target);
+      setTimeout(()=>e.target.classList.add('show'),idx*80);
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  all.forEach(el=>io.observe(el));
+})();
+
+/* COUNT-UP */
+(()=>{
+  const nums=document.querySelectorAll('.meta-num[data-count]');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target,target=+el.dataset.count,dur=1600;
+      let start=null;
+      const step=ts=>{
+        if(!start)start=ts;
+        const p=Math.min((ts-start)/dur,1);
+        const ease=1-Math.pow(1-p,3);
+        el.textContent=Math.round(ease*target).toLocaleString('pt-BR');
+        if(p<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      io.unobserve(el);
+    });
+  },{threshold:.4});
+  nums.forEach(n=>io.observe(n));
+})();
+</script>
+</body>
+</html>
